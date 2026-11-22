@@ -135,6 +135,31 @@ const LESSONS = [
       {"id": "s_fourpeople", "en": "There are 4 people in my family.", "zh": "我家有 4 口人。", "emoji": "4️⃣👪", "sentence": true},
       {"id": "s_lovefam", "en": "I love my family.", "zh": "我爱我的家人。", "emoji": "❤️👪", "sentence": true}
     ]
+  },
+  {
+    "id": "unit7",
+    "title": "Let's Make Music",
+    "zh": "我们来做音乐",
+    "icon": "🎶",
+    "items": [
+      {"id": "maracas", "en": "maracas", "ipa": "məˈrɑːkəz", "zh": "沙锤", "emoji": "🪇"},
+      {"id": "ukulele", "en": "ukulele", "ipa": "ˌjuːkəˈleɪli", "zh": "尤克里里", "emoji": "🎸"},
+      {"id": "drum", "en": "drum", "ipa": "drʌm", "zh": "鼓", "emoji": "🥁"},
+      {"id": "xylophone", "en": "xylophone", "ipa": "ˈzaɪləfoʊn", "zh": "木琴", "emoji": "🎼"},
+      {"id": "trumpet", "en": "trumpet", "ipa": "ˈtrʌmpɪt", "zh": "小号", "emoji": "🎺"},
+      {"id": "music", "en": "music", "ipa": "ˈmjuːzɪk", "zh": "音乐", "emoji": "🎵"},
+      {"id": "s_chicken", "en": "I see a chicken and lots of babies!", "zh": "我看见一只母鸡和好多小宝宝！", "emoji": "🐔🐥", "sentence": true},
+      {"id": "s_cow", "en": "I see a cow and baby.", "zh": "我看见一头母牛和小牛宝宝。", "emoji": "🐄🍼", "sentence": true},
+      {"id": "s_goat", "en": "I see a goat and baby.", "zh": "我看见一只山羊和小羊宝宝。", "emoji": "🐐🍼", "sentence": true},
+      {"id": "s_wood", "en": "It is made of wood.", "zh": "它是木头做的。", "emoji": "🏡🪵", "sentence": true},
+      {"id": "s_snow", "en": "It is made of snow.", "zh": "它是雪做的。", "emoji": "⛄❄️", "sentence": true},
+      {"id": "s_sand", "en": "It is made of sand.", "zh": "它是沙子做的。", "emoji": "🏖️🏰", "sentence": true},
+      {"id": "s_candy", "en": "It is made of candy. Yum!", "zh": "它是糖果做的。真好吃！", "emoji": "🍬🏠", "sentence": true},
+      {"id": "s_piano", "en": "play the piano", "zh": "弹钢琴", "emoji": "🎹", "sentence": true},
+      {"id": "s_drums", "en": "play the drums", "zh": "打鼓", "emoji": "🥁", "sentence": true},
+      {"id": "s_beat", "en": "keep a beat", "zh": "打拍子", "emoji": "🥁🎶", "sentence": true},
+      {"id": "s_makemusic", "en": "Let's make music.", "zh": "我们一起来做音乐吧。", "emoji": "🎶🙌", "sentence": true}
+    ]
   }
 ];
 
@@ -215,7 +240,13 @@ const ACTS = {
   "clap":            {"en": "Clap, clap, clap!", "zh": "拍拍手，一共三下"},
   "snap":            {"en": "Snap, snap, snap!", "zh": "打三个响指"},
   "pat":             {"en": "Pat your head!", "zh": "轻轻拍拍自己的头"},
-  "stomp":           {"en": "Stomp, stomp, stomp!", "zh": "用力跺三下脚"}
+  "stomp":           {"en": "Stomp, stomp, stomp!", "zh": "用力跺三下脚"},
+  "maracas":         {"en": "Shake the maracas!", "zh": "双手各握一个沙锤，摇一摇"},
+  "ukulele":         {"en": "Strum the ukulele!", "zh": "假装抱着尤克里里拨琴弦"},
+  "drum":            {"en": "Beat the drum! Boom, boom!", "zh": "咚咚咚地敲小鼓"},
+  "xylophone":       {"en": "Tap the xylophone!", "zh": "拿小棒，一格一格地敲木琴"},
+  "trumpet":         {"en": "Blow the trumpet!", "zh": "双手握拳放嘴边，吹小号"},
+  "music":           {"en": "Dance to the music!", "zh": "听着音乐扭一扭"}
 };
 
 // 故事专用句子（只用在“听故事排顺序”里，不进单元练习、不进复习）。语音：audio/en/<id>.mp3（tools/gen_audio.py 生成）。
@@ -298,7 +329,14 @@ const STORY_LINES = [
   {"id": "s_dclap", "en": "Clap, clap, clap!", "emoji": "👏🎶"},
   {"id": "s_dsnap", "en": "Snap, snap, snap!", "emoji": "🫰✨"},
   {"id": "s_dpat", "en": "Pat, pat, pat!", "emoji": "🤚🙆"},
-  {"id": "s_dstomp", "en": "Stomp, stomp, stomp!", "emoji": "🦶💥"}
+  {"id": "s_dstomp", "en": "Stomp, stomp, stomp!", "emoji": "🦶💥"},
+  {"id": "s_shake", "en": "Shake the maracas!", "emoji": "🪇🎶"},
+  {"id": "s_pluck", "en": "Play the ukulele.", "emoji": "🎸🎶"},
+  {"id": "s_tap", "en": "Tap the xylophone.", "emoji": "🎼✨"},
+  {"id": "s_bang", "en": "Bang the drum!", "emoji": "🥁💥"},
+  {"id": "s_hearmusic", "en": "I hear music!", "emoji": "👂🎶"},
+  {"id": "s_blow", "en": "Blow the trumpet!", "emoji": "🎺💨"},
+  {"id": "s_babyhappy", "en": "Mommy and baby are happy!", "emoji": "🐄💖"}
 ];
 
 // 听故事排顺序：need 里的词（单词 id）都学过（等级≥1）后解锁；没写 need 就是 unit 里的全部词。lines 是故事的句子 id（按故事顺序，可以用 LESSONS 里的句子，也可以用 STORY_LINES）。
@@ -327,7 +365,11 @@ const STORIES = [
   {"id": "morning", "title": "早上好，一家人", "need": ["mommy", "daddy", "brother", "sister"], "lines": ["s_gm", "s_gd", "s_gb", "s_gs", "s_lovefam"]},
   {"id": "move", "title": "拍手跺脚", "need": ["clap", "snap", "pat", "stomp"], "lines": ["s_dclap", "s_dsnap", "s_dpat", "s_dstomp"]},
   {"id": "whoami", "title": "我是谁", "need": ["me"], "lines": ["s_lion", "s_princess", "s_robot", "s_justme"]},
-  {"id": "flyers", "title": "会飞的朋友", "unit": "unit6", "lines": ["s_beefly", "s_butterflyfly", "s_eaglefly", "s_batfly", "s_kitefly", "s_flies"]}
+  {"id": "flyers", "title": "会飞的朋友", "unit": "unit6", "lines": ["s_beefly", "s_butterflyfly", "s_eaglefly", "s_batfly", "s_kitefly", "s_flies"]},
+  {"id": "band", "title": "小乐队", "need": ["maracas", "ukulele", "xylophone", "drum"], "lines": ["s_shake", "s_pluck", "s_tap", "s_bang", "s_makemusic"]},
+  {"id": "music", "title": "听，有音乐", "need": ["music", "trumpet"], "lines": ["s_hearmusic", "s_blow", "s_piano", "s_drums", "s_beat"]},
+  {"id": "madeof", "title": "它是什么做的", "unit": "unit7", "lines": ["s_wood", "s_snow", "s_sand", "s_candy"]},
+  {"id": "babies", "title": "动物宝宝", "unit": "unit7", "lines": ["s_chicken", "s_cow", "s_goat", "s_babyhappy"]}
 ];
 
 // 容易混淆的词（按词的英文小写）。词长到 🌿 以上、改成 4 选 1 时，干扰项优先从这里挑。双向生效，写一边就行。
@@ -343,7 +385,8 @@ const CONFUSE = {
   "electric car": ["car", "race car"], "ice cream truck": ["truck"],
   "books": ["story", "library"], "reading": ["story"], "library": ["home"], "spot": ["mrs. rabbit"],
   "friends": ["family"], "favorite": ["special"],
-  "mommy": ["daddy", "sister"], "daddy": ["brother"], "brother": ["sister"], "clap": ["snap", "pat"], "stomp": ["pat"]
+  "mommy": ["daddy", "sister"], "daddy": ["brother"], "brother": ["sister"], "clap": ["snap", "pat"], "stomp": ["pat"],
+  "maracas": ["drum"], "ukulele": ["xylophone"], "trumpet": ["xylophone"], "music": ["musician"]
 };
 
 // 家长小任务：每个词在生活里怎么用一用（按词的英文小写）
@@ -400,5 +443,11 @@ const TIPS = {
   "clap": "边唱歌边拍手：Clap, clap, clap! 让孩子跟着节奏拍。",
   "snap": "教孩子打响指：Snap, snap! 打不响也没关系，先练手指。",
   "pat": "轻轻拍拍孩子的头或肩膀说：Pat, pat! 再让孩子拍拍你。",
-  "stomp": "一起在地上用力跺脚：Stomp, stomp! 像大象走路一样。"
+  "stomp": "一起在地上用力跺脚：Stomp, stomp! 像大象走路一样。",
+  "maracas": "玩沙锤，或摇装了米粒的小瓶子，说：Maracas! 跟着节奏摇一摇。",
+  "ukulele": "看到尤克里里或小吉他时说：Ukulele! 让孩子假装拨琴弦。",
+  "drum": "拿锅碗或小鼓敲节拍，说：Drum! Boom, boom!",
+  "xylophone": "玩木琴，或敲几个装了不同水量的杯子，说：Xylophone! 听听高低音。",
+  "trumpet": "看到小号或听到号声时说：Trumpet! 让孩子双手握拳放嘴边“嘟嘟”地吹。",
+  "music": "放音乐时说：Music! 让孩子跟着 music 拍手或跳舞。"
 };

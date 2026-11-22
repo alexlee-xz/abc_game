@@ -505,6 +505,104 @@ const ART = (function(){
   I.s_lovefam = rect(10, 22, 80, 58, 5, BRN) + rect(17, 29, 66, 44, 2, "#e3f2fd", 'stroke-width="2"') +
     faceAt(34, 54, 10) + faceAt(56, 50, 10) + faceAt(72, 60, 7) + sm(36, 0, .3, heart(RED, 7)) + sm(2, 80, .16, heart("#f48fb1", 9)) + sm(80, 80, .16, heart("#f48fb1", 9));
 
+  /* ---------- 第七单元：我们来做音乐 ---------- */
+  const note = (x, y, col) => ell(x, y, 5, 3.6, col, 'stroke-width="2"') + line(`M${n(x + 4.2)} ${n(y - .5)}V${n(y - 17)}`, INK, 2.2) +
+    path(`M${n(x + 4.2)} ${n(y - 17)}Q${n(x + 11)} ${n(y - 13)} ${n(x + 9)} ${n(y - 7)}`, "none", 'stroke-width="2.2"');
+  const maraca = (cx, rot, col, col2) => `<g transform="rotate(${rot} ${cx} 52)">` + rect(cx - 3, 50, 6, 28, 2, "#ffcc80") + circ(cx, 82, 5, "#ffb74d", 'stroke-width="2.5"') +
+    ell(cx, 32, 16, 21, col) + line(`M${cx - 13} 25Q${cx} 20 ${cx + 13} 25M${cx - 15} 33Q${cx} 28 ${cx + 15} 33M${cx - 13} 41Q${cx} 36 ${cx + 13} 41`, col2, 3) + `</g>`;
+  const drumBody = () => path("M18 46V74Q50 90 82 74V46Z", RED) + ell(50, 46, 32, 11, "#eceff1") +
+    path("M22 54L34 76L44 56L56 80L66 56L78 74", "none", 'stroke="#fff" stroke-width="2.5"');
+
+  I.maracas = maraca(36, -14, RED, YEL) + maraca(64, 14, GRN, WHT) + star(50, 24, 5, YEL);
+
+  I.ukulele = rect(45, 8, 10, 46, 1, "#6d4c41") + rect(42, 5, 16, 12, 3, "#5d4037") +
+    circ(39, 9, 2.4, GRY, 'stroke-width="1.8"') + circ(39, 14, 2.4, GRY, 'stroke-width="1.8"') + circ(61, 9, 2.4, GRY, 'stroke-width="1.8"') + circ(61, 14, 2.4, GRY, 'stroke-width="1.8"') +
+    ell(50, 58, 17, 13, ORG) + ell(50, 76, 22, 15, ORG) + ell(50, 58, 15.5, 11.5, ORG, NS) + ell(50, 76, 20.5, 13.5, ORG, NS) +
+    circ(50, 68, 6.5, "#4e342e", NS) + rect(41, 81, 18, 4, 1, "#5d4037", NS) + line("M47 15V82M49 15V82M51 15V82M53 15V82", "#fff8e1", 1.2) +
+    note(16, 40, "#ab47bc") + note(78, 30, "#26a69a");
+
+  I.drum = drumBody() + line("M24 10L46 40", BRN, 4) + line("M76 10L54 40", BRN, 4) + circ(47, 41, 3.2, "#ffcc80", 'stroke-width="2"') + circ(53, 41, 3.2, "#ffcc80", 'stroke-width="2"');
+
+  I.xylophone = line("M8 40H92M8 60H92", "#8d6e63", 4) +
+    [RED, ORG, YEL, GRN, BLUE, "#7e57c2"].map((c, i) => rect(10 + 14 * i, 22 + 3 * i, 11, 56 - 6 * i, 3, c) +
+      circ(15.5 + 14 * i, 28 + 3 * i, 1.8, WHT, NS) + circ(15.5 + 14 * i, 72 - 3 * i, 1.8, WHT, NS)).join("") +
+    line("M26 7L38 20M80 7L68 22", BRN, 3.5) + circ(40, 22, 4.5, RED, 'stroke-width="2.2"') + circ(66, 24, 4.5, BLUE, 'stroke-width="2.2"');
+
+  I.trumpet = path("M64 41Q80 39 92 22V70Q80 53 64 51Z", "#fdd835") + line("M92 22V70", "#f9a825", 4) +
+    tube("M24 52V64Q24 72 32 72H52Q60 72 60 64V52", "#fdd835", 5) + rect(14, 40, 52, 12, 5, "#fdd835") + rect(6, 43, 9, 6, 2, GRY) +
+    [30, 40, 50].map(x => rect(x, 28, 6, 12, 1, GRY, 'stroke-width="2.2"') + circ(x + 3, 26, 3.6, GRY, 'stroke-width="2.2"')).join("") +
+    line("M30 45H62", "#fff59d", 2) + note(14, 28, "#ab47bc");
+
+  I.music = ell(30, 70, 12, 9, "#7e57c2") + ell(70, 62, 12, 9, "#26a69a") + line("M41 67V22M81 59V14", INK, 4) +
+    path("M41 22L81 14V28L41 36Z", INK) + note(12, 38, RED) + star(88, 48, 5, YEL) + star(52, 86, 4, "#80deea");
+
+  // “I see ... and baby.”：妈妈和宝宝
+  const chick = (x, y, r) => circ(x, y, r, "#ffd54f", 'stroke-width="2.2"') + circ(n(x - r * .35), n(y - r * .2), 1.2, INK, NS) +
+    path(`M${n(x - r * .95)} ${n(y + r * .1)}L${n(x - r * 1.6)} ${n(y + r * .3)}L${n(x - r * .85)} ${n(y + r * .5)}Z`, ORG, 'stroke-width="1.5"');
+  I.s_chicken = rect(4, 78, 92, 14, 4, "#aed581") +
+    path("M72 44Q92 22 90 52Q82 50 76 58Z", "#ffe0b2") + line("M44 70V82M58 70V82", ORG, 3.5) + ell(54, 54, 26, 20, "#fff8e1") +
+    path("M46 54Q58 44 70 52Q62 66 46 60Z", "#ffe0b2", 'stroke-width="2.2"') + circ(30, 36, 10, "#fff8e1") +
+    circ(26, 26, 4, RED, 'stroke-width="2"') + circ(31, 24.5, 4, RED, 'stroke-width="2"') + circ(36, 27, 3.5, RED, 'stroke-width="2"') +
+    path("M21 35L11 39L21 43Z", ORG, 'stroke-width="2"') + ell(24, 47, 3, 4, RED, 'stroke-width="2"') + circ(27, 34, 1.8, INK, NS) +
+    chick(14, 80, 6.5) + chick(27, 83, 5) + chick(70, 81, 6) + chick(84, 80, 6.5);
+
+  const cowHead = () => ell(17, 40, 11, 6, "#8d6e63", 'transform="rotate(-20 17 40)"') + ell(83, 40, 11, 6, "#8d6e63", 'transform="rotate(20 83 40)"') +
+    path("M36 28Q32 14 24 12Q28 24 31 31Z", "#fff8e1") + path("M64 28Q68 14 76 12Q72 24 69 31Z", "#fff8e1") +
+    ell(50, 48, 21, 25, WHT) + ell(40, 34, 9, 10, "#8d6e63", NS) + ell(50, 68, 15, 11, "#f8bbd0") +
+    circ(41, 46, 2.2, INK, NS) + circ(59, 46, 2.2, INK, NS) + circ(44, 68, 2, "#ad1457", NS) + circ(56, 68, 2, "#ad1457", NS);
+  const goatHead = () => path("M39 28Q38 10 24 8Q28 18 33 34Z", "#d7ccc8") + path("M61 28Q62 10 76 8Q72 18 67 34Z", "#d7ccc8") +
+    ell(22, 44, 12, 5, "#cfd8dc", 'transform="rotate(20 22 44)"') + ell(78, 44, 12, 5, "#cfd8dc", 'transform="rotate(-20 78 44)"') +
+    path("M44 70Q50 92 56 70Z", "#bcaaa4") + path("M34 34Q50 26 66 34L62 66Q50 78 38 66Z", "#eceff1") + ell(50, 66, 8, 5.5, "#f8bbd0") +
+    ell(41, 44, 3.6, 3, "#fff176", 'stroke-width="1.5"') + ell(59, 44, 3.6, 3, "#fff176", 'stroke-width="1.5"') +
+    ell(41, 44, 1, 2.4, INK, NS) + ell(59, 44, 1, 2.4, INK, NS) + circ(47, 66, 1.4, "#ad1457", NS) + circ(53, 66, 1.4, "#ad1457", NS);
+  I.s_cow = sm(0, 8, .72, cowHead()) + sm(54, 50, .42, cowHead()) + sm(62, 10, .25, heart(RED, 8)) + line("M6 90H94", GRN, 3);
+  I.s_goat = sm(0, 8, .72, goatHead()) + sm(54, 50, .42, goatHead()) + star(80, 24, 7, YEL) + line("M6 90H94", GRN, 3);
+
+  // “It is made of ...”：用不同材料做的房子
+  I.s_wood = rect(68, 14, 10, 24, 1, "#8d6e63") + [42, 51, 60, 69, 78].map(y => rect(14, y, 72, 9, 4.5, "#c8955a", 'stroke-width="2.2"')).join("") +
+    path("M6 46L50 12L94 46Z", "#43a047") + rect(42, 56, 16, 31, 2, "#6d4c41") + circ(54, 72, 1.6, YEL, NS) +
+    [22, 65].map(x => rect(x, 58, 13, 13, 2, "#fff59d", 'stroke-width="2.2"') + line(`M${x + 6.5} 58V71M${x} 64.5H${x + 13}`, INK, 1.8)).join("");
+
+  I.s_snow = path("M12 82A38 40 0 0 1 88 82Z", "#e3f2fd") + line("M17 70H83M24 58H76M36 48H64", "#90caf9", 2) +
+    line("M36 58V70M64 58V70M26 70V82M50 70V82M74 70V82", "#90caf9", 2) +
+    path("M34 82V72Q34 62 50 62Q66 62 66 72V82Z", "#e3f2fd") + path("M41 82V74Q41 68 50 68Q59 68 59 74V82Z", "#546e7a") +
+    path("M4 82Q28 76 50 82T96 82V90Q50 98 4 90Z", WHT) + star(18, 22, 6, "#80deea") + star(84, 16, 5, "#80deea") + circ(70, 34, 2.4, "#80deea", NS) + circ(30, 40, 2.4, "#80deea", NS);
+
+  const sand = "#f6c768";
+  I.s_sand = ell(50, 84, 46, 8, sand) + rect(40, 28, 20, 54, 2, sand) + rect(12, 46, 20, 36, 2, sand) + rect(68, 46, 20, 36, 2, sand) + rect(30, 58, 40, 24, 1, sand) +
+    path("M38 30L50 12L62 30Z", "#e6a94b") + path("M10 48L22 32L34 48Z", "#e6a94b") + path("M66 48L78 32L90 48Z", "#e6a94b") +
+    line("M50 12V6", INK, 2.2) + path("M50 6L58 9L50 12Z", RED, 'stroke-width="2"') +
+    path("M44 82V68Q44 60 50 60Q56 60 56 68V82Z", "#795548") + rect(18, 56, 6, 8, 3, "#795548", NS) + rect(76, 56, 6, 8, 3, "#795548", NS) + rect(47, 38, 6, 8, 3, "#795548", NS) +
+    line("M34 66H40M60 66H66", "#e6a94b", 2) +
+    path("M5 90Q15 83 25 90T45 90T65 90T85 90T95 90V94H5Z", "#4fc3f7");
+
+  I.s_candy = rect(27, 48, 50, 40, 3, "#a1887f") + path("M17 52L52 14L87 52Z", "#f48fb1") +
+    [[52, 28, RED], [43, 38, YEL], [61, 38, BLUE], [34, 45, GRN], [70, 45, ORG], [52, 42, "#fff59d"]].map(([x, y, c]) => circ(x, y, 3.5, c, 'stroke-width="2"')).join("") +
+    [23, 33, 43, 53, 63, 73, 81].map(x => circ(x, 52, 4.5, WHT, 'stroke-width="2"')).join("") +
+    rect(44, 62, 16, 26, 8, "#ffcc80") + circ(56, 76, 1.8, RED, NS) +
+    [32, 66].map(x => rect(x - 2, 62, 11, 11, 2, "#fff59d", 'stroke-width="2.2"')).join("") +
+    line("M14 90V72", BRN, 3) + circ(14, 66, 6.5, "#ec407a") + circ(14, 66, 3, "none", 'stroke="#fff" stroke-width="2"') +
+    line("M88 90V72", BRN, 3) + circ(88, 66, 6.5, "#42a5f5") + circ(88, 66, 3, "none", 'stroke="#fff" stroke-width="2"') +
+    line("M20 90H84", GRN, 3);
+
+  // “play the ...”、“keep a beat”、“Let's make music.”
+  I.s_piano = kid({body: "#ec407a", noLegs: true, mouth: "open", armL: [37, 48, 34, 60], armR: [63, 48, 66, 60], hair: hairLong("#6d4c41"),
+    front: rect(10, 62, 80, 10, 2, "#5d4037") + rect(10, 72, 80, 18, 2, WHT) +
+      [21.4, 32.9, 44.3, 55.7, 67.1, 78.6].map(x => line(`M${x} 80V90`, INK, 1.5) + rect(x - 3, 72, 6, 10, 1, INK, NS)).join("") +
+      note(10, 36, "#ab47bc") + note(82, 38, "#26a69a")});
+
+  I.s_drums = kid({body: "#42a5f5", noLegs: true, mouth: "open", armL: [37, 48, 27, 60], armR: [63, 48, 73, 60], hair: hairShort("#37474f"),
+    front: sm(22, 44, .56, drumBody()) + line("M27 60L38 67M73 60L62 67", BRN, 3.5) + note(8, 38, "#ab47bc") + note(84, 36, "#26a69a")});
+
+  const conga = (cx, c1, c2) => path(`M${cx - 18} 52H${cx + 18}L${cx + 14} 90H${cx - 14}Z`, c1) +
+    path(`M${cx - 16.6} 64H${cx + 16.6}L${cx + 15.8} 72H${cx - 15.8}Z`, c2, NS) + ell(cx, 52, 18, 6, "#fff3e0");
+  I.s_beat = [14, 38, 62, 86].map((x, i) => circ(x, 12, i % 2 ? 4.5 : 6.5, [RED, ORG, GRN, BLUE][i], 'stroke-width="2.2"')).join("") +
+    conga(28, "#ffb74d", "#ec407a") + conga(72, "#4db6ac", "#fdd835") +
+    ell(28, 40, 7, 4.5, SKIN, 'stroke-width="2.2"') + ell(72, 40, 7, 4.5, SKIN, 'stroke-width="2.2"') +
+    line("M14 32Q10 40 14 48M42 32Q46 40 42 48M58 32Q54 40 58 48M86 32Q90 40 86 48", ORG, 2.5);
+
+  I.s_makemusic = sm(3, 3, .45, I.maracas) + sm(52, 3, .45, I.trumpet) + sm(3, 52, .45, I.ukulele) + sm(52, 52, .45, I.drum);
+
   const wrap = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img">${body}</svg>`;
   const out = {};
   Object.keys(I).forEach(k => { out[k] = wrap(I[k]); });
