@@ -603,6 +603,115 @@ const ART = (function(){
 
   I.s_makemusic = sm(3, 3, .45, I.maracas) + sm(52, 3, .45, I.trumpet) + sm(3, 52, .45, I.ukulele) + sm(52, 52, .45, I.drum);
 
+  /* ---------- 第八单元：我的心情 ---------- */
+  // 表情：盖在 kid 的脸上（放进 hair 参数，画在脸之后、帽子之前）
+  const emo = (eyes, mouth, extra) => circ(50, 27, 15, SKIN) + circ(41, 31, 2.4, "#ffab91", NS) + circ(59, 31, 2.4, "#ffab91", NS) + eyes + mouth + (extra || "");
+  const dots = y => circ(45, y, 1.8, INK, NS) + circ(55, y, 1.8, INK, NS);
+  const arcEyes = path("M42 27Q45 22 48 27", "none", 'stroke-width="2.2"') + path("M52 27Q55 22 58 27", "none", 'stroke-width="2.2"');
+  const tear = (x, y) => path(`M${x} ${y}Q${x - 3.5} ${y + 5} ${x} ${y + 7}Q${x + 3.5} ${y + 5} ${x} ${y}Z`, "#4fc3f7", 'stroke-width="1.6"');
+  const BIGSMILE = path("M43 31Q50 43 57 31Z", RED, 'stroke-width="2.5"');
+
+  I.happy = kid({body: "#ffca28", legs: "#5c6bc0", arms: "up", hair: emo(arcEyes, BIGSMILE, hairShort("#6d4c41")),
+    back: star5(14, 16, 6, "#ff7043") + star5(86, 14, 5, "#80deea") + line("M10 50H18M82 50H90", ORG, 3) + sm(72, 62, .16, heart("#f48fb1", 9)) + sm(12, 62, .16, heart("#f48fb1", 9))});
+
+  I.sad = kid({body: "#78909c", legs: "#455a64", hair: emo(
+      line("M41 23L48 20M59 23L52 20", INK, 2.2) + dots(27), path("M44 36Q50 30 56 36", "none", 'stroke-width="2.5"'), tear(43, 32) + tear(58, 33) + hairShort("#6d4c41")),
+    back: sm(60, -3, .34, cloud()) + line("M70 27V32M76 28V33M83 27V32", SKY, 3)});
+
+  I.angry = kid({body: RED, legs: "#455a64", armL: [37, 48, 31, 62], armR: [63, 48, 69, 62], hair: emo(
+      line("M40 20L48 24M60 20L52 24", INK, 3) + dots(27), rect(44, 32, 12, 5, 2, WHT, 'stroke-width="2"') + line("M50 32V37", INK, 1.6),
+      circ(41, 31, 3.5, "#ef5350", NS) + circ(59, 31, 3.5, "#ef5350", NS) + hairShort("#37474f")),
+    back: line("M22 30L12 24M20 40L9 40M78 30L88 24M80 40L91 40", RED, 3) + line("M74 8L82 14M82 8L74 14", RED, 3)});
+
+  I.shy = kid({body: "#f48fb1", legs: "#7986cb", noArms: true, hair: emo(
+      circ(43, 27, 1.8, INK, NS) + circ(53, 27, 1.8, INK, NS) + line("M39 22Q43 20 47 22", INK, 1.8), "",
+      circ(41, 31, 4, "#f06292", NS) + circ(59, 31, 4, "#f06292", NS) + hairLong("#8d6e63")),
+    front: limb(37, 48, 43, 37, "#f48fb1") + limb(63, 48, 57, 37, "#f48fb1") + circ(44, 35, 4.5, SKIN, 'stroke-width="2.5"') + circ(56, 35, 4.5, SKIN, 'stroke-width="2.5"') +
+      sm(70, 6, .14, heart("#f48fb1", 9)) + sm(16, 14, .12, heart("#f48fb1", 9))});
+
+  I.full = kid({body: "#66bb6a", legs: "#455a64", armL: [38, 50, 39, 63], armR: [62, 50, 61, 63],
+    torso: ell(50, 58, 20, 17, "#66bb6a") + path("M44 55Q50 63 56 55", "none", 'stroke="#2e7d32" stroke-width="2"') + circ(50, 62, 1.6, "#2e7d32", NS),
+    hair: emo(arcEyes, path("M45 32Q50 37 55 32", "none", 'stroke-width="2.5"'), hairShort("#8d6e63")),
+    front: path("M70 82H94Q94 94 82 94Q70 94 70 82Z", WHT, 'stroke-width="2.5"') + line("M74 86H90", GRY, 2) + sm(10, 6, .14, heart("#f48fb1", 9))});
+
+  I.sleepy = kid({body: "#9575cd", legs: "#5c6bc0", noArms: false, armL: [37, 48, 31, 64], armR: [63, 48, 66, 36],
+    hair: emo(line("M42 27H48M52 27H58", INK, 2.5), ell(50, 34, 3.5, 4.5, RED, 'stroke-width="2"')),
+    hat: path("M33 20Q35 5 52 5Q64 5 67 20Z", "#7986cb") + rect(31, 17, 38, 6, 3, WHT) + circ(69, 8, 4, WHT, 'stroke-width="2.2"'),
+    back: path("M26 8A12 12 0 1 0 38 26A9 9 0 0 1 26 8Z", YEL) + line("M74 18H82L74 28H82", "#7e57c2", 3) + line("M84 36H89L84 42H89", "#7e57c2", 2.5)});
+
+  I.silly = kid({body: "#ab47bc", legs: "#fb8c00", armL: [37, 48, 22, 36], armR: [63, 48, 79, 58], legL: [44, 69, 38, 89], legR: [56, 69, 66, 83],
+    torso: rect(36, 43, 28, 27, 8, "#ab47bc") + [[43, 52], [57, 52], [50, 62]].map(([x, y]) => circ(x, y, 3, YEL, NS)).join(""),
+    back: [[29, 22, RED], [71, 22, GRN], [38, 12, YEL], [62, 12, BLUE], [50, 12, ORG]].map(([x, y, c]) => circ(x, y, 7, c, 'stroke-width="2.2"')).join(""),
+    hair: emo(circ(45, 25, 4.4, WHT, 'stroke-width="2"') + circ(46.5, 26, 1.6, INK, NS) + path("M52 26Q55 22 58 26", "none", 'stroke-width="2.2"'),
+      path("M43 33Q50 39 57 33", "none", 'stroke-width="2.5"') + path("M47 35V42Q50 46 53 42V35Z", "#f48fb1", 'stroke-width="2"') + circ(50, 29, 3, RED, 'stroke-width="2"')),
+    front: star5(86, 20, 6, YEL) + star5(15, 58, 5, "#80deea")});
+
+  I.hungry = kid({body: "#ff8a65", legs: "#455a64", armR: [63, 48, 54, 60], hair: emo(
+      dots(24), ell(50, 34, 4, 3.5, RED, 'stroke-width="2"'), path("M54 37Q58 43 54 46Q50 43 54 37Z", "#b3e5fc", 'stroke-width="1.6"') + hairShort("#6d4c41")),
+    back: circ(67, 40, 2.6, WHT, 'stroke-width="2"') + circ(72, 34, 3.4, WHT, 'stroke-width="2"') + circ(81, 20, 14, WHT, 'stroke-width="2.5"') +
+      circ(81, 23, 7, RED, 'stroke-width="2.2"') + line("M81 16V12", INK, 2.2) + path("M81 13Q86 8 90 12Q86 16 81 13Z", GRN, 'stroke-width="1.8"') +
+      line("M26 52Q20 58 26 64M70 70Q76 74 72 80", ORG, 3)});
+
+  // 单元列表里的“我的心情”图标：开心和难过两张小脸
+  const roundFace = (x, y, r, col) => circ(x, y, r, col);
+  I.icon_unit8 = roundFace(32, 52, 25, "#ffd54f") + path("M20 46Q24 40 28 46M36 46Q40 40 44 46", "none", 'stroke-width="3"') + path("M20 58Q32 74 44 58Z", RED, 'stroke-width="3"') +
+    roundFace(72, 40, 21, "#90caf9") + circ(64, 38, 2.4, INK, NS) + circ(80, 38, 2.4, INK, NS) + path("M63 52Q72 44 81 52", "none", 'stroke-width="3"') + tear(62, 42) +
+    line("M58 34L66 31M86 34L78 31", INK, 2.5);
+
+  // “happy & sad”、“crying & laughing”、“I am happy today.”
+  I.s_happysad = sm(2, 18, .55, I.happy) + sm(44, 18, .55, I.sad);
+
+  I.s_crylaugh = circ(28, 52, 21, SKIN) + path("M20 33Q24 24 28 31Q32 24 36 33", "none", 'stroke-width="2.5"') + line("M18 46H26M32 46H40", INK, 3) +
+    path("M20 52Q15 60 21 68Q26 60 20 52Z", "#4fc3f7", 'stroke-width="2"') + path("M38 52Q43 60 37 68Q32 60 38 52Z", "#4fc3f7", 'stroke-width="2"') +
+    path("M18 66H38Q38 79 28 79Q18 79 18 66Z", RED, 'stroke-width="2.5"') +
+    circ(72, 52, 21, SKIN) + path("M62 48Q66 41 70 48M74 48Q78 41 82 48", "none", 'stroke-width="3"') + circ(62, 58, 3.5, "#ffab91", NS) + circ(82, 58, 3.5, "#ffab91", NS) +
+    path("M60 56Q72 76 84 56Z", RED, 'stroke-width="2.5"') + ell(72, 66, 6, 3.5, "#ef9a9a", NS) + star5(88, 16, 5, YEL);
+
+  I.s_amhappy = circ(78, 22, 10, YEL) + line("M78 6V8M92 22H90M89 11L88 12M67 11L68 12M89 33L88 32", ORG, 3) +
+    sm(1, 0, .98, kid({body: "#66bb6a", legs: "#455a64", arms: "out", hair: emo(arcEyes, BIGSMILE, hairLong("#6d4c41")), back: line("M10 91H90", GRN, 3) +
+      sm(6, 66, .14, heart("#f48fb1", 9)) + sm(80, 66, .14, heart("#f48fb1", 9))}));
+
+  // “I go to school on a ...”
+  I.s_bus = road() + rect(6, 26, 88, 46, 7, YEL) + rect(6, 56, 88, 6, 0, ORG, NS) + line("M6 56H94", INK, 2.2) +
+    [12, 31, 50].map(x => win(x, 34, 15, 15)).join("") + win(72, 34, 18, 15) +
+    [19.5, 38.5].map(x => circ(x, 45, 5, SKIN, 'stroke-width="1.8"') + circ(x - 1.7, 44, .9, INK, NS) + circ(x + 1.7, 44, .9, INK, NS) + path(`M${x - 2} 47Q${x} 49 ${x + 2} 47`, "none", 'stroke-width="1.2"')).join("") +
+    rect(66, 34, 4, 36, 1, "#fff59d", 'stroke-width="2"') + circ(92, 62, 2.4, RED, NS) + wheel(26, 73, 9) + wheel(76, 73, 9);
+
+  I.s_bike = circ(24, 70, 16, "none", 'stroke-width="3.5"') + circ(76, 70, 16, "none", 'stroke-width="3.5"') + circ(24, 70, 2.4, INK, NS) + circ(76, 70, 2.4, INK, NS) +
+    line("M24 70L40 44M40 44L50 70M24 70H50M40 44L66 46M66 46L50 70M66 46L76 70", RED, 3.5) + line("M33 42H46", INK, 4.5) + line("M66 46L64 36H72", INK, 3.5) +
+    limb(48, 28, 40, 44, "#42a5f5") + limb(48, 31, 67, 37, "#42a5f5") + circ(68, 37, 3.6, SKIN, 'stroke-width="2.2"') +
+    limb(40, 44, 52, 62, "#5c6bc0") + ell(54, 64, 6, 3, "#6d4c41", 'stroke-width="2"') +
+    circ(48, 18, 9.5, SKIN) + circ(51, 17, 1.5, INK, NS) + path("M50 22Q53 24 56 21", "none", 'stroke-width="1.8"') + path("M38 18Q38 8 50 8Q58 8 58 16Q48 13 38 18Z", "#37474f", 'stroke-width="2"');
+
+  I.s_scooter = rect(18, 72, 62, 6, 3, "#26a69a") + wheel(22, 83, 6.5) + wheel(80, 83, 6.5) + line("M80 80L68 24", INK, 4.5) + line("M60 20H78", INK, 4.5) +
+    limb(46, 29, 46, 52, "#ef5350") + limb(46, 52, 38, 72, "#455a64") + limb(46, 52, 56, 72, "#455a64") +
+    ell(36, 74, 6, 2.8, "#6d4c41", 'stroke-width="2"') + ell(58, 74, 6, 2.8, "#6d4c41", 'stroke-width="2"') +
+    limb(46, 33, 65, 26, "#ef5350") + circ(66, 25, 3.6, SKIN, 'stroke-width="2.2"') +
+    circ(46, 18, 9.5, SKIN) + circ(49, 17, 1.5, INK, NS) + path("M48 22Q51 24 54 21", "none", 'stroke-width="1.8"') + path("M36 18Q36 8 48 8Q56 8 56 16Q46 13 36 18Z", "#ffb300", 'stroke-width="2"') +
+    line("M10 60H20M6 68H16", SKY, 3);
+
+  I.s_train = line("M4 88H96", INK, 2.5) +
+    circ(58, 20, 6, "#eceff1", 'stroke-width="2.2"') + circ(66, 12, 5, "#eceff1", 'stroke-width="2.2"') +
+    rect(6, 30, 30, 44, 3, RED) + rect(3, 26, 36, 6, 2, "#b71c1c") + win(12, 38, 16, 14) +
+    rect(36, 46, 36, 28, 6, "#ef5350") + rect(54, 30, 10, 18, 1, "#455a64") + rect(51, 26, 16, 6, 2, "#455a64") + circ(72, 60, 3.4, YEL, 'stroke-width="2"') +
+    path("M72 74L82 82V74Z", "#455a64", 'stroke-width="2"') +
+    rect(77, 40, 16, 34, 3, BLUE) + win(80, 46, 10, 11) + rect(75, 36, 20, 5, 2, "#1565c0") + line("M72 70H77", INK, 3) +
+    wheel(16, 79, 8) + wheel(36, 79, 7) + wheel(60, 79, 7) + wheel(87, 79, 7);
+
+  // “There are ... in fall.”
+  const maple = col => path("M50 6L58 26L74 18L68 40L92 38L74 56L84 72L60 68L50 90L40 68L16 72L26 56L8 38L32 40L26 18L42 26Z", col) +
+    line("M50 90V60M50 60L30 44M50 60L70 44", "#6d4c41", 2.5);
+  I.s_leaves = sm(2, 4, .62, maple("#e53935")) + sm(48, 36, .54, maple(ORG)) + sm(52, 2, .42, maple("#fdd835")) + sm(6, 58, .36, maple("#a1887f"));
+
+  const pumpkin = () => ell(26, 60, 15, 24, ORG) + ell(54, 60, 15, 24, ORG) + ell(40, 60, 13, 26, "#ffa726") +
+    rect(36, 26, 7, 11, 2, "#6d4c41") + path("M43 30Q52 22 58 28Q52 34 43 30Z", GRN, 'stroke-width="2.2"');
+  I.s_pumpkins = line("M4 90H96", GRN, 3) + sm(2, 4, .98, pumpkin()) + sm(50, 40, .62, pumpkin()) + path("M12 90Q2 78 10 72Q16 80 18 88Z", GRN, 'stroke-width="2.2"');
+
+  I.s_apples = path("M14 60Q50 -6 86 60", "none", 'stroke-width="4"') +
+    circ(33, 44, 14, RED, 'stroke-width="2.5"') + circ(60, 38, 14, RED, 'stroke-width="2.5"') + circ(76, 52, 11.5, YEL, 'stroke-width="2.5"') +
+    line("M33 31V26M60 25V20", INK, 2.5) + path("M60 23Q68 14 75 20Q68 27 60 23Z", GRN, 'stroke-width="2"') + line("M26 40Q27 36 31 35", WHT, 2.2) +
+    path("M18 58H82L75 90H25Z", "#c8955a") + line("M21 68H79M23 78H77M32 58L34 90M50 58V90M68 58L66 90", "#8d6e63", 2);
+
   const wrap = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img">${body}</svg>`;
   const out = {};
   Object.keys(I).forEach(k => { out[k] = wrap(I[k]); });

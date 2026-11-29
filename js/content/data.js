@@ -160,6 +160,32 @@ const LESSONS = [
       {"id": "s_beat", "en": "keep a beat", "zh": "打拍子", "emoji": "🥁🎶", "sentence": true},
       {"id": "s_makemusic", "en": "Let's make music.", "zh": "我们一起来做音乐吧。", "emoji": "🎶🙌", "sentence": true}
     ]
+  },
+  {
+    "id": "unit8",
+    "title": "Feelings",
+    "zh": "我的心情",
+    "icon": "😀",
+    "items": [
+      {"id": "happy", "en": "happy", "ipa": "ˈhæpi", "zh": "开心", "emoji": "😀"},
+      {"id": "sad", "en": "sad", "ipa": "sæd", "zh": "难过", "emoji": "😢"},
+      {"id": "angry", "en": "angry", "ipa": "ˈæŋɡri", "zh": "生气", "emoji": "😠"},
+      {"id": "shy", "en": "shy", "ipa": "ʃaɪ", "zh": "害羞", "emoji": "😳"},
+      {"id": "full", "en": "full", "ipa": "fʊl", "zh": "吃饱了", "emoji": "😋"},
+      {"id": "sleepy", "en": "sleepy", "ipa": "ˈsliːpi", "zh": "困了", "emoji": "😴"},
+      {"id": "silly", "en": "silly", "ipa": "ˈsɪli", "zh": "傻乎乎", "emoji": "🤪"},
+      {"id": "hungry", "en": "hungry", "ipa": "ˈhʌŋɡri", "zh": "饿了", "emoji": "🤤"},
+      {"id": "s_amhappy", "en": "I am happy today.", "zh": "我今天很开心。", "emoji": "😊☀️", "sentence": true},
+      {"id": "s_happysad", "en": "happy & sad", "zh": "开心和难过", "emoji": "😀😢", "sentence": true},
+      {"id": "s_crylaugh", "en": "crying & laughing", "zh": "哭和笑", "emoji": "😭😂", "sentence": true},
+      {"id": "s_bus", "en": "I go to school on a bus.", "zh": "我坐公交车去上学。", "emoji": "🚌🏫", "sentence": true},
+      {"id": "s_bike", "en": "I go to school on a bike.", "zh": "我骑自行车去上学。", "emoji": "🚲🏫", "sentence": true},
+      {"id": "s_scooter", "en": "I go to school on a scooter.", "zh": "我踩滑板车去上学。", "emoji": "🛴🏫", "sentence": true},
+      {"id": "s_train", "en": "I go to school on a train.", "zh": "我坐火车去上学。", "emoji": "🚆🏫", "sentence": true},
+      {"id": "s_leaves", "en": "There are leaves in fall.", "zh": "秋天有树叶。", "emoji": "🍁🍂", "sentence": true},
+      {"id": "s_pumpkins", "en": "There are pumpkins in fall.", "zh": "秋天有南瓜。", "emoji": "🎃🌿", "sentence": true},
+      {"id": "s_apples", "en": "There are apples in fall.", "zh": "秋天有苹果。", "emoji": "🍎🧺", "sentence": true}
+    ]
   }
 ];
 
@@ -246,7 +272,15 @@ const ACTS = {
   "drum":            {"en": "Beat the drum! Boom, boom!", "zh": "咚咚咚地敲小鼓"},
   "xylophone":       {"en": "Tap the xylophone!", "zh": "拿小棒，一格一格地敲木琴"},
   "trumpet":         {"en": "Blow the trumpet!", "zh": "双手握拳放嘴边，吹小号"},
-  "music":           {"en": "Dance to the music!", "zh": "听着音乐扭一扭"}
+  "music":           {"en": "Dance to the music!", "zh": "听着音乐扭一扭"},
+  "happy":           {"en": "Show me happy! Smile!", "zh": "举起双手，开心地笑"},
+  "sad":             {"en": "Show me sad. Boo hoo!", "zh": "撇撇嘴，假装难过"},
+  "angry":           {"en": "Show me angry! Grr!", "zh": "握紧小拳头，装作生气"},
+  "shy":             {"en": "Show me shy.", "zh": "用双手捂住脸，从指缝里偷看"},
+  "full":            {"en": "Pat your full tummy!", "zh": "拍拍吃饱的小肚子"},
+  "sleepy":          {"en": "Yawn! I am sleepy.", "zh": "打个大哈欠，揉揉眼睛"},
+  "silly":           {"en": "Make a silly face!", "zh": "做一个傻乎乎的鬼脸"},
+  "hungry":          {"en": "Rub your hungry tummy!", "zh": "揉揉饿扁的小肚子"}
 };
 
 // 故事专用句子（只用在“听故事排顺序”里，不进单元练习、不进复习）。语音：audio/en/<id>.mp3（tools/gen_audio.py 生成）。
@@ -336,7 +370,23 @@ const STORY_LINES = [
   {"id": "s_bang", "en": "Bang the drum!", "emoji": "🥁💥"},
   {"id": "s_hearmusic", "en": "I hear music!", "emoji": "👂🎶"},
   {"id": "s_blow", "en": "Blow the trumpet!", "emoji": "🎺💨"},
-  {"id": "s_babyhappy", "en": "Mommy and baby are happy!", "emoji": "🐄💖"}
+  {"id": "s_babyhappy", "en": "Mommy and baby are happy!", "emoji": "🐄💖"},
+  {"id": "s_imsad", "en": "I am sad.", "emoji": "😢💧"},
+  {"id": "s_hugme", "en": "Come here. A big hug!", "emoji": "🤗💖"},
+  {"id": "s_happyagain", "en": "Now I am happy again!", "emoji": "😀✨"},
+  {"id": "s_imangry", "en": "I am angry!", "emoji": "😠💢"},
+  {"id": "s_breath", "en": "Take a deep breath.", "emoji": "😮‍💨🌬️"},
+  {"id": "s_imshy", "en": "I am shy.", "emoji": "😳🙈"},
+  {"id": "s_letsplay", "en": "Hello! Let's play!", "emoji": "👋🧸"},
+  {"id": "s_imhungry", "en": "I am hungry.", "emoji": "🤤🍎"},
+  {"id": "s_eatyum", "en": "Yum, yum, yum!", "emoji": "😋🍽️"},
+  {"id": "s_imfull", "en": "I am full!", "emoji": "😌🤰"},
+  {"id": "s_imsleepy", "en": "I am sleepy.", "emoji": "🥱💤"},
+  {"id": "s_goodnight", "en": "Good night!", "emoji": "🌙😴"},
+  {"id": "s_lookme", "en": "Look at me!", "emoji": "👀🙋"},
+  {"id": "s_sillyface", "en": "I make a silly face!", "emoji": "🤪👅"},
+  {"id": "s_hahaha", "en": "Ha ha ha!", "emoji": "😂🎉"},
+  {"id": "s_lovefall", "en": "I love fall!", "emoji": "🍂💖"}
 ];
 
 // 听故事排顺序：need 里的词（单词 id）都学过（等级≥1）后解锁；没写 need 就是 unit 里的全部词。lines 是故事的句子 id（按故事顺序，可以用 LESSONS 里的句子，也可以用 STORY_LINES）。
@@ -369,7 +419,13 @@ const STORIES = [
   {"id": "band", "title": "小乐队", "need": ["maracas", "ukulele", "xylophone", "drum"], "lines": ["s_shake", "s_pluck", "s_tap", "s_bang", "s_makemusic"]},
   {"id": "music", "title": "听，有音乐", "need": ["music", "trumpet"], "lines": ["s_hearmusic", "s_blow", "s_piano", "s_drums", "s_beat"]},
   {"id": "madeof", "title": "它是什么做的", "unit": "unit7", "lines": ["s_wood", "s_snow", "s_sand", "s_candy"]},
-  {"id": "babies", "title": "动物宝宝", "unit": "unit7", "lines": ["s_chicken", "s_cow", "s_goat", "s_babyhappy"]}
+  {"id": "babies", "title": "动物宝宝", "unit": "unit7", "lines": ["s_chicken", "s_cow", "s_goat", "s_babyhappy"]},
+  {"id": "cry", "title": "哭了又笑了", "need": ["happy", "sad"], "lines": ["s_amhappy", "s_imsad", "s_hugme", "s_happyagain"]},
+  {"id": "cool", "title": "消消气", "need": ["angry", "shy"], "lines": ["s_imangry", "s_breath", "s_imshy", "s_letsplay"]},
+  {"id": "meal", "title": "吃饱睡觉", "need": ["hungry", "full", "sleepy"], "lines": ["s_imhungry", "s_eatyum", "s_imfull", "s_imsleepy", "s_goodnight"]},
+  {"id": "sillyface", "title": "做鬼脸", "need": ["silly"], "lines": ["s_lookme", "s_sillyface", "s_hahaha", "s_amhappy"]},
+  {"id": "toschool", "title": "怎么去上学", "unit": "unit8", "lines": ["s_bus", "s_bike", "s_scooter", "s_train"]},
+  {"id": "fall", "title": "秋天来了", "unit": "unit8", "lines": ["s_leaves", "s_pumpkins", "s_apples", "s_lovefall"]}
 ];
 
 // 容易混淆的词（按词的英文小写）。词长到 🌿 以上、改成 4 选 1 时，干扰项优先从这里挑。双向生效，写一边就行。
@@ -386,7 +442,8 @@ const CONFUSE = {
   "books": ["story", "library"], "reading": ["story"], "library": ["home"], "spot": ["mrs. rabbit"],
   "friends": ["family"], "favorite": ["special"],
   "mommy": ["daddy", "sister"], "daddy": ["brother"], "brother": ["sister"], "clap": ["snap", "pat"], "stomp": ["pat"],
-  "maracas": ["drum"], "ukulele": ["xylophone"], "trumpet": ["xylophone"], "music": ["musician"]
+  "maracas": ["drum"], "ukulele": ["xylophone"], "trumpet": ["xylophone"], "music": ["musician"],
+  "happy": ["sad"], "angry": ["sad"], "sleepy": ["hungry"], "hungry": ["full"], "shy": ["silly"]
 };
 
 // 家长小任务：每个词在生活里怎么用一用（按词的英文小写）
@@ -449,5 +506,13 @@ const TIPS = {
   "drum": "拿锅碗或小鼓敲节拍，说：Drum! Boom, boom!",
   "xylophone": "玩木琴，或敲几个装了不同水量的杯子，说：Xylophone! 听听高低音。",
   "trumpet": "看到小号或听到号声时说：Trumpet! 让孩子双手握拳放嘴边“嘟嘟”地吹。",
-  "music": "放音乐时说：Music! 让孩子跟着 music 拍手或跳舞。"
+  "music": "放音乐时说：Music! 让孩子跟着 music 拍手或跳舞。",
+  "happy": "孩子开心时问：How do you feel? 引导他说：I am happy! 一起笑一笑。",
+  "sad": "绘本里或玩偶难过时说：Sad. 问孩子：How do you feel? 再抱一抱。",
+  "angry": "孩子发脾气后，等情绪平静了说：Angry. 教他深呼吸，说 I am angry.",
+  "shy": "遇到陌生小朋友害羞躲到身后时，轻轻说：Shy. 再一起挥手 Hello。",
+  "full": "吃完饭拍拍肚子问：Are you full? 让孩子回答：I am full!",
+  "sleepy": "睡前打哈欠时说：Sleepy. 让孩子说 I am sleepy. Good night!",
+  "silly": "一起对着镜子做鬼脸：Silly face! 看谁的最傻。",
+  "hungry": "饭前肚子咕咕叫时问：Are you hungry? 让孩子说 I am hungry."
 };
