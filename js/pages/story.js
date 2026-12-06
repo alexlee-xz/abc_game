@@ -32,6 +32,7 @@ function storyHtml(){
   return lock ? `<div class="big locked">🔒 听故事，排顺序<small>${storyLockText(lock)}</small></div>` : "";
 }let S = null;
 const NUMS = ["①", "②", "③", "④", "⑤", "⑥"];
+const storyPicture = it => (typeof artFor === "function" ? artFor(it.id) : null) || it.emoji;
 const storyClips = () => S.lines.map(it => enClip(it));
 function storyStart(idx){
   const st = storyList()[idx];
@@ -49,9 +50,11 @@ function storyStart(idx){
     <div class="fb" id="fb">按故事的顺序，一张一张点图片</div>
     <div class="choices ${lines.length === 4 ? "w4" : "w"} story">
       ${order.map(i => `
-        <div class="card" data-act="st-pick" data-i="${i}"><div class="badge"></div><div class="emoji">${lines[i].emoji}</div></div>`).join("")}
+        <div class="card" data-act="st-pick" data-i="${i}"><div class="badge"></div><div class="emoji">${storyPicture(lines[i])}</div></div>`).join("")}
     </div>`;
-  playSeq([fx("fx_story_zh"), ...storyClips()]);
+  const clips = storyClips();
+  if(typeof warmAudio === "function") warmAudio(clips.map(c => c.url), true);
+  playSeq([fx("fx_story_zh"), ...clips]);
 }
 async function storyPick(i, el){
   if(!S || S.locked) return;
@@ -91,7 +94,9 @@ function storyFinish(){
     <button class="big ${nxt ? "" : "blue"}" data-act="st-again">🔁 再听一遍，再排一次</button>
     <button class="big" data-act="home">🏠 回到首页</button>
     ${lock ? `<div class="sub">🔒 下一个新故事：${storyLockText(lock)}</div>` : ""}`;
-  playSeq([fx("fx_good_en"), ...storyClips(), fx("fx_done_zh")]);
+  const clips = storyClips();
+  if(typeof warmAudio === "function") warmAudio(clips.map(c => c.url), true);
+  playSeq([fx("fx_good_en"), ...clips, fx("fx_done_zh")]);
 }
 
 /* ---------- 事件 ---------- */

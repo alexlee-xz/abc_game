@@ -778,6 +778,29 @@ const ART = (function(){
   I.s_bright = rect(10, 10, 80, 80, 10, "#fffde7") + circ(50, 34, 12, YEL) + line("M50 15V17M50 51V53M31 34H33M67 34H69M37 21L38.5 22.5M63 21L61.5 22.5M37 47L38.5 45.5M63 47L61.5 45.5", ORG, 3.5) +
     [["#ff1744", 22], ["#00e676", 41], ["#2979ff", 60], ["#ff9100", 79]].map(([c, x]) => circ(x, 74, 8, c, 'stroke-width="2.5"')).join("");
 
+  // 故事卡片专用：新 emoji 在旧微信/系统字体里可能缺字，因此单独画同主题的清晰图。
+  I.s_seered = circ(50, 58, 27, RED) + line("M50 31V20", INK, 3) + path("M50 23Q62 10 69 21Q60 31 50 23Z", GRN, 'stroke-width="2.5"') +
+    circ(40, 49, 5, "#ff8a80", NS);
+  I.s_seeyellow = path("M18 64Q28 20 42 22Q58 24 66 58Q45 79 18 64Z", YEL, 'stroke-width="3"') +
+    path("M18 64Q10 56 8 46Q19 48 23 55Z", "#7cb342", 'stroke-width="2.5"') + line("M28 55Q43 68 58 58", "#f9a825", 2.5);
+  I.s_seeorange = path("M24 23Q43 18 53 23Q70 30 79 45Q64 48 50 43Q38 39 24 23Z", ORG) +
+    path("M50 42L22 82Q46 88 58 47Z", ORG) + line("M31 71L47 47M39 78L52 49", "#e65100", 2.5) +
+    line("M50 24Q60 12 68 14M50 24Q42 12 34 14M50 24V10", GRN, 3);
+  I.s_seepink = circ(50, 64, 28, "#fff176", 'stroke-width="2.5"') +
+    [[50, 25], [72, 42], [68, 68], [32, 68], [28, 42]].map(([x, y]) => circ(x, y, 16, "#f48fb1", 'stroke-width="2.5"')).join("") +
+    circ(50, 50, 10, YEL, 'stroke-width="2.5"') + line("M50 76V94", GRN, 4);
+  I.s_seeblue = rect(8, 12, 84, 76, 8, "#b3e5fc") + path("M18 56Q33 38 58 48Q66 52 72 44Q82 42 90 52Q82 62 72 60Q66 52 58 56Q33 66 18 56Z", BLUE) +
+    circ(65, 51, 2, WHT, NS) + line("M18 56L8 48V64Z", BLUE, 2.5) + circ(50, 74, 3, WHT, NS) + circ(62, 82, 2, WHT, NS);
+  I.s_seepurple = [44, 62, 56].map((y, i) => circ([38, 50, 62][i], y, 12, "#8e24aa", 'stroke-width="2.5"')).join("") +
+    circ(50, 30, 12, "#ab47bc", 'stroke-width="2.5"') + circ(38, 58, 12, "#7b1fa2", 'stroke-width="2.5"') + circ(62, 58, 12, "#7b1fa2", 'stroke-width="2.5"') +
+    line("M50 21Q55 10 64 14M50 21Q43 10 35 13", GRN, 3);
+  I.s_seegreen = circ(50, 54, 30, GRN) + circ(39, 44, 7, WHT, 'stroke-width="2.5"') + circ(61, 44, 7, WHT, 'stroke-width="2.5"') +
+    circ(39, 44, 3, INK, NS) + circ(61, 44, 3, INK, NS) + path("M38 64Q50 76 62 64", "none", 'stroke-width="3"') +
+    circ(30, 57, 4, "#a5d6a7", NS) + circ(70, 57, 4, "#a5d6a7", NS);
+  I.s_seerainbow = I.s_rainbowc;
+  I.s_youcan = sm(2, 10, .42, kid({body: "#42a5f5", legs: "#455a64", arms: "up", mouth: "open"})) +
+    sm(54, 10, .42, kid({body: "#f48fb1", legs: "#455a64", arms: "up", mouth: "open"})) + star5(50, 10, 9, YEL);
+
   const wrap = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img">${body}</svg>`;
   const out = {};
   Object.keys(I).forEach(k => { out[k] = wrap(I[k]); });
