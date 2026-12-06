@@ -712,6 +712,72 @@ const ART = (function(){
     line("M33 31V26M60 25V20", INK, 2.5) + path("M60 23Q68 14 75 20Q68 27 60 23Z", GRN, 'stroke-width="2"') + line("M26 40Q27 36 31 35", WHT, 2.2) +
     path("M18 58H82L75 90H25Z", "#c8955a") + line("M21 68H79M23 78H77M32 58L34 90M50 58V90M68 58L66 90", "#8d6e63", 2);
 
+  /* ---------- 第九单元：多彩的颜色 ---------- */
+  // 颜色词：同一辆小火车涂上不同的颜色
+  const toyTrain = (c1, c2) => rect(8, 70, 86, 7, 2, c2) + rect(10, 30, 26, 40, 4, c1) + path("M6 32Q6 16 23 16Q40 16 40 32Z", c2) + rect(15, 36, 16, 18, 6, WHT, 'stroke-width="2.5"') +
+    rect(36, 44, 42, 26, 4, c1) + path("M78 44L92 56V70H78Z", c1) + path("M52 44V30H68V44Z", c2) + rect(49, 25, 22, 7, 2, c2) + circ(62, 54, 5, YEL, 'stroke-width="2.2"') +
+    [[22, 80, 9], [52, 83, 6], [70, 83, 6]].map(([x, y, r]) => circ(x, y, r, c2) + circ(x, y, r * .4, WHT, 'stroke-width="2"')).join("");
+  I.red = toyTrain("#e53935", "#b71c1c");
+  I.yellow = toyTrain("#fdd835", "#f9a825");
+  I.orange = toyTrain("#fb8c00", "#e65100");
+  I.pink = toyTrain("#f48fb1", "#e91e63");
+  I.blue = toyTrain("#1e88e5", "#0d47a1");
+  I.purple = toyTrain("#8e24aa", "#4a148c");
+  I.green = toyTrain("#43a047", "#1b5e20");
+
+  I.colors = path("M50 14C20 12 6 40 14 62C20 80 40 90 52 82C60 76 52 66 62 62C74 58 90 62 92 48C92 28 74 16 50 14Z", "#ffcc80") +
+    ell(40, 74, 6, 4.5, WHT, 'stroke-width="2.5"') +
+    [[30, 34, RED], [48, 26, YEL], [66, 34, GRN], [24, 54, BLUE], [80, 46, "#8e24aa"], [40, 50, ORG]].map(([x, y, c]) => circ(x, y, 7, c, 'stroke-width="2.5"')).join("");
+
+  // 单元列表里的“多彩的颜色”图标：色轮
+  I.icon_unit9 = [RED, ORG, YEL, GRN, BLUE, "#8e24aa"].map((c, k) => {
+    const a = (-90 + 60 * k) * Math.PI / 180, b = (-90 + 60 * (k + 1)) * Math.PI / 180;
+    return path(`M50 50L${n(50 + 40 * Math.cos(a))} ${n(50 + 40 * Math.sin(a))}A40 40 0 0 1 ${n(50 + 40 * Math.cos(b))} ${n(50 + 40 * Math.sin(b))}Z`, c, 'stroke-width="2.5"');
+  }).join("") + circ(50, 50, 9, WHT, 'stroke-width="2.5"');
+
+  // “This is a baker.”、“This is a police officer.”、“This is me. What will I be?”
+  I.s_baker = kid({body: WHT, legs: "#455a64", armL: [37, 48, 40, 62], armR: [63, 48, 60, 62],
+    hat: path("M35 17Q28 8 37 6Q41 2 50 5Q59 2 63 6Q72 8 65 17Z", WHT) + rect(35, 14, 30, 5, 2, WHT),
+    front: rect(26, 62, 48, 5, 1.5, GRY, 'stroke-width="2.2"') +
+      [[35, 56], [50, 55], [65, 56]].map(([x, y]) => ell(x, y, 7, 4.5, "#d9a05b", 'stroke-width="2.2"') + line(`M${x - 3} ${y - 1.5}L${x - 1} ${y + 1}M${x + 1} ${y - 1.5}L${x + 3} ${y + 1}`, "#a1662f", 1.5)).join("")});
+
+  I.s_police = kid({body: "#303f9f", legs: "#1a237e",
+    hat: path("M34 18Q34 4 50 4Q66 4 66 18Z", "#1a237e") + rect(32, 15, 36, 5, 2, "#1a237e") + circ(50, 11, 3.4, YEL, 'stroke-width="2"'),
+    front: rect(36, 64, 28, 4, 0, "#212121", NS) + star(43, 53, 6, YEL) + rect(54, 48, 6, 4, 1, GRY, 'stroke-width="1.6"')});
+
+  I.s_thisme = kid({body: "#26a69a", legs: "#455a64", noArms: true, armL: null, hair: hairLong("#6d4c41"),
+    back: circ(78, 20, 13, WHT, 'stroke-width="2.5"') + path("M73 16Q73 10 78 10Q83 10 83 15Q83 19 78 21V24", "none", 'stroke-width="2.5"') + circ(78, 29, 1.6, INK, NS) +
+      circ(67, 38, 2.6, WHT, 'stroke-width="2"'),
+    front: limb(37, 48, 31, 60, "#26a69a") + circ(31, 60, 4, SKIN, 'stroke-width="2.5"') + limb(63, 48, 58, 38, "#26a69a") + circ(56, 36, 4, SKIN, 'stroke-width="2.5"')});
+
+  // “You can run / slide / kick!”
+  I.s_yrun = line("M8 94H92", GRN, 3) + line("M8 36H18M6 48H14M10 60H18", SKY, 3) +
+    kid({body: "#ff7043", legs: "#455a64", mouth: "open", legL: [46, 69, 34, 84], legR: [54, 69, 70, 78], armL: [37, 48, 26, 38], armR: [63, 48, 74, 58]});
+
+  I.s_yslide = line("M12 55V92M28 55V92", BRN, 3.5) + line("M12 66H28M12 78H28", BRN, 3) + rect(8, 50, 36, 5, 2, "#8d6e63") +
+    tube("M40 50Q64 56 88 86", "#42a5f5", 9) +
+    sm(-1.5, 9.5, .55, kid({body: "#ec407a", legs: "#455a64", arms: "up", mouth: "open", legL: [44, 69, 76, 70], legR: [54, 69, 82, 76]}));
+
+  I.s_ykick = line("M8 94H92", GRN, 3) +
+    kid({body: "#7e57c2", legs: "#455a64", mouth: "open", legR: [56, 69, 74, 72], armL: [37, 48, 24, 40], armR: [63, 48, 72, 56]}) +
+    circ(86, 74, 7, WHT, 'stroke-width="2.5"') + path("M86 70L90 73L88.5 77.5H83.5L82 73Z", INK, NS);
+
+  // 词组：彩虹、黑白、深色、亮色
+  const band = (r, c) => path(`M${50 - r} 78A${r} ${r} 0 0 1 ${50 + r} 78`, "none", `stroke="${c}" stroke-width="5.4"`);
+  I.s_rainbowc = path("M24.5 78A25.5 25.5 0 0 1 75.5 78", "none", 'stroke="' + INK + '" stroke-width="36.4" stroke-linecap="butt"') +
+    [[38, RED], [33, ORG], [28, YEL], [23, GRN], [18, BLUE], [13, "#8e24aa"]].map(([r, c]) => band(r, c)).join("") +
+    sm(-2, 62, .4, cloud()) + sm(54, 62, .4, cloud());
+
+  I.s_bw = circ(34, 50, 27, "#212121") + circ(66, 50, 27, WHT) +
+    circ(24, 40, 3, "#616161", NS) + circ(76, 60, 3, "#eceff1", NS) + star5(74, 34, 6, "#212121") + star5(26, 66, 6, WHT);
+
+  I.s_dark = rect(10, 10, 80, 80, 10, "#263238") + path("M40 20A15 15 0 0 0 40 50A19 19 0 0 1 40 20Z", YEL) +
+    line("M64 19V33M57 26H71", YEL, 3) + line("M77 39V49M72 44H82", YEL, 2.5) + line("M56 40V48M52 44H60", YEL, 2.2) +
+    [["#1a237e", 22], ["#4a148c", 41], ["#1b5e20", 60], ["#b71c1c", 79]].map(([c, x]) => circ(x, 74, 8, c, 'stroke="#cfd8dc" stroke-width="2"')).join("");
+
+  I.s_bright = rect(10, 10, 80, 80, 10, "#fffde7") + circ(50, 34, 12, YEL) + line("M50 15V17M50 51V53M31 34H33M67 34H69M37 21L38.5 22.5M63 21L61.5 22.5M37 47L38.5 45.5M63 47L61.5 45.5", ORG, 3.5) +
+    [["#ff1744", 22], ["#00e676", 41], ["#2979ff", 60], ["#ff9100", 79]].map(([c, x]) => circ(x, 74, 8, c, 'stroke-width="2.5"')).join("");
+
   const wrap = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img">${body}</svg>`;
   const out = {};
   Object.keys(I).forEach(k => { out[k] = wrap(I[k]); });

@@ -186,6 +186,32 @@ const LESSONS = [
       {"id": "s_pumpkins", "en": "There are pumpkins in fall.", "zh": "秋天有南瓜。", "emoji": "🎃🌿", "sentence": true},
       {"id": "s_apples", "en": "There are apples in fall.", "zh": "秋天有苹果。", "emoji": "🍎🧺", "sentence": true}
     ]
+  },
+  {
+    "id": "unit9",
+    "title": "Colors",
+    "zh": "多彩的颜色",
+    "icon": "🌈",
+    "items": [
+      {"id": "red", "en": "red", "ipa": "red", "zh": "红色", "emoji": "🔴"},
+      {"id": "yellow", "en": "yellow", "ipa": "ˈjeloʊ", "zh": "黄色", "emoji": "🟡"},
+      {"id": "orange", "en": "orange", "ipa": "ˈɔːrɪndʒ", "zh": "橙色", "emoji": "🟠"},
+      {"id": "pink", "en": "pink", "ipa": "pɪŋk", "zh": "粉色", "emoji": "🩷"},
+      {"id": "blue", "en": "blue", "ipa": "bluː", "zh": "蓝色", "emoji": "🔵"},
+      {"id": "purple", "en": "purple", "ipa": "ˈpɜːrpl", "zh": "紫色", "emoji": "🟣"},
+      {"id": "green", "en": "green", "ipa": "ɡriːn", "zh": "绿色", "emoji": "🟢"},
+      {"id": "colors", "en": "colors", "ipa": "ˈkʌlərz", "zh": "颜色", "emoji": "🎨"},
+      {"id": "s_baker", "en": "This is a baker.", "zh": "这是一位面包师。", "emoji": "🧑‍🍳🍞", "sentence": true},
+      {"id": "s_police", "en": "This is a police officer.", "zh": "这是一位警察。", "emoji": "👮", "sentence": true},
+      {"id": "s_thisme", "en": "This is me. What will I be?", "zh": "这是我。我长大会做什么呢？", "emoji": "🤔❓", "sentence": true},
+      {"id": "s_yrun", "en": "You can run!", "zh": "你会跑！", "emoji": "🏃💨", "sentence": true},
+      {"id": "s_yslide", "en": "You can slide!", "zh": "你会滑滑梯！", "emoji": "🛝", "sentence": true},
+      {"id": "s_ykick", "en": "You can kick!", "zh": "你会踢球！", "emoji": "🦵⚽", "sentence": true},
+      {"id": "s_rainbowc", "en": "rainbow colors", "zh": "彩虹的颜色", "emoji": "🌈", "sentence": true},
+      {"id": "s_bw", "en": "black & white", "zh": "黑色和白色", "emoji": "⚫⚪", "sentence": true},
+      {"id": "s_dark", "en": "dark colors", "zh": "深色", "emoji": "🌙🎨", "sentence": true},
+      {"id": "s_bright", "en": "bright colors", "zh": "亮色", "emoji": "☀️🎨", "sentence": true}
+    ]
   }
 ];
 
@@ -280,7 +306,15 @@ const ACTS = {
   "full":            {"en": "Pat your full tummy!", "zh": "拍拍吃饱的小肚子"},
   "sleepy":          {"en": "Yawn! I am sleepy.", "zh": "打个大哈欠，揉揉眼睛"},
   "silly":           {"en": "Make a silly face!", "zh": "做一个傻乎乎的鬼脸"},
-  "hungry":          {"en": "Rub your hungry tummy!", "zh": "揉揉饿扁的小肚子"}
+  "hungry":          {"en": "Rub your hungry tummy!", "zh": "揉揉饿扁的小肚子"},
+  "red":             {"en": "Find something red!", "zh": "找一样红色的东西，指给大人看"},
+  "yellow":          {"en": "Find something yellow!", "zh": "找一样黄色的东西，指给大人看"},
+  "orange":          {"en": "Find something orange!", "zh": "找一样橙色的东西，指给大人看"},
+  "pink":            {"en": "Find something pink!", "zh": "找一样粉色的东西，指给大人看"},
+  "blue":            {"en": "Find something blue!", "zh": "找一样蓝色的东西，指给大人看"},
+  "purple":          {"en": "Find something purple!", "zh": "找一样紫色的东西，指给大人看"},
+  "green":           {"en": "Find something green!", "zh": "找一样绿色的东西，指给大人看"},
+  "colors":          {"en": "Show me your favorite color!", "zh": "指出你最喜欢的颜色"}
 };
 
 // 故事专用句子（只用在“听故事排顺序”里，不进单元练习、不进复习）。语音：audio/en/<id>.mp3（tools/gen_audio.py 生成）。
@@ -386,7 +420,16 @@ const STORY_LINES = [
   {"id": "s_lookme", "en": "Look at me!", "emoji": "👀🙋"},
   {"id": "s_sillyface", "en": "I make a silly face!", "emoji": "🤪👅"},
   {"id": "s_hahaha", "en": "Ha ha ha!", "emoji": "😂🎉"},
-  {"id": "s_lovefall", "en": "I love fall!", "emoji": "🍂💖"}
+  {"id": "s_lovefall", "en": "I love fall!", "emoji": "🍂💖"},
+  {"id": "s_seered", "en": "I see red.", "emoji": "🔴🍎"},
+  {"id": "s_seeyellow", "en": "I see yellow.", "emoji": "🟡🍌"},
+  {"id": "s_seeorange", "en": "I see orange.", "emoji": "🟠🥕"},
+  {"id": "s_seepink", "en": "I see pink.", "emoji": "🩷🌸"},
+  {"id": "s_seeblue", "en": "I see blue.", "emoji": "🔵🌊"},
+  {"id": "s_seepurple", "en": "I see purple.", "emoji": "🟣🍇"},
+  {"id": "s_seegreen", "en": "I see green.", "emoji": "🟢🐸"},
+  {"id": "s_seerainbow", "en": "Wow! A rainbow!", "emoji": "🌈✨"},
+  {"id": "s_youcan", "en": "Hooray! You can do it!", "emoji": "🙌💪"}
 ];
 
 // 听故事排顺序：need 里的词（单词 id）都学过（等级≥1）后解锁；没写 need 就是 unit 里的全部词。lines 是故事的句子 id（按故事顺序，可以用 LESSONS 里的句子，也可以用 STORY_LINES）。
@@ -425,7 +468,11 @@ const STORIES = [
   {"id": "meal", "title": "吃饱睡觉", "need": ["hungry", "full", "sleepy"], "lines": ["s_imhungry", "s_eatyum", "s_imfull", "s_imsleepy", "s_goodnight"]},
   {"id": "sillyface", "title": "做鬼脸", "need": ["silly"], "lines": ["s_lookme", "s_sillyface", "s_hahaha", "s_amhappy"]},
   {"id": "toschool", "title": "怎么去上学", "unit": "unit8", "lines": ["s_bus", "s_bike", "s_scooter", "s_train"]},
-  {"id": "fall", "title": "秋天来了", "unit": "unit8", "lines": ["s_leaves", "s_pumpkins", "s_apples", "s_lovefall"]}
+  {"id": "fall", "title": "秋天来了", "unit": "unit8", "lines": ["s_leaves", "s_pumpkins", "s_apples", "s_lovefall"]},
+  {"id": "warm", "title": "红黄橙粉", "need": ["red", "yellow", "orange", "pink"], "lines": ["s_seered", "s_seeyellow", "s_seeorange", "s_seepink"]},
+  {"id": "coolcolors", "title": "蓝紫绿和彩虹", "need": ["blue", "purple", "green"], "lines": ["s_seeblue", "s_seepurple", "s_seegreen", "s_seerainbow"]},
+  {"id": "whatbe", "title": "我长大做什么", "unit": "unit9", "lines": ["s_baker", "s_police", "s_thisme"]},
+  {"id": "youcan", "title": "你真能干", "unit": "unit9", "lines": ["s_yrun", "s_yslide", "s_ykick", "s_youcan"]}
 ];
 
 // 容易混淆的词（按词的英文小写）。词长到 🌿 以上、改成 4 选 1 时，干扰项优先从这里挑。双向生效，写一边就行。
@@ -443,7 +490,8 @@ const CONFUSE = {
   "friends": ["family"], "favorite": ["special"],
   "mommy": ["daddy", "sister"], "daddy": ["brother"], "brother": ["sister"], "clap": ["snap", "pat"], "stomp": ["pat"],
   "maracas": ["drum"], "ukulele": ["xylophone"], "trumpet": ["xylophone"], "music": ["musician"],
-  "happy": ["sad"], "angry": ["sad"], "sleepy": ["hungry"], "hungry": ["full"], "shy": ["silly"]
+  "happy": ["sad"], "angry": ["sad"], "sleepy": ["hungry"], "hungry": ["full"], "shy": ["silly"],
+  "red": ["pink", "orange"], "yellow": ["orange"], "blue": ["purple", "green"], "purple": ["pink"], "green": ["blue"]
 };
 
 // 家长小任务：每个词在生活里怎么用一用（按词的英文小写）
@@ -514,5 +562,13 @@ const TIPS = {
   "full": "吃完饭拍拍肚子问：Are you full? 让孩子回答：I am full!",
   "sleepy": "睡前打哈欠时说：Sleepy. 让孩子说 I am sleepy. Good night!",
   "silly": "一起对着镜子做鬼脸：Silly face! 看谁的最傻。",
-  "hungry": "饭前肚子咕咕叫时问：Are you hungry? 让孩子说 I am hungry."
+  "hungry": "饭前肚子咕咕叫时问：Are you hungry? 让孩子说 I am hungry.",
+  "red": "走在路上看到红灯、红苹果时说：Red! 让孩子找找身边还有什么 red 的东西。",
+  "yellow": "看到香蕉、太阳、小鸭子时说：Yellow! 让孩子说 It is yellow.",
+  "orange": "吃橙子或胡萝卜时说：Orange! 问孩子：What color is it?",
+  "pink": "看到粉色的花、鞋子或玩具时说：Pink! 让孩子挑一件 pink 的衣服。",
+  "blue": "看看天空和海洋时说：Blue! 让孩子挑一支 blue 的蜡笔。",
+  "purple": "看到葡萄、茄子或紫色的东西时说：Purple! 让孩子跟读。",
+  "green": "看到树叶、青草、青蛙时说：Green! 让孩子找找家里的 green 东西。",
+  "colors": "画画时把蜡笔摆出来说：Colors! 问孩子：What is your favorite color?"
 };
